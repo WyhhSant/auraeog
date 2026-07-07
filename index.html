@@ -1,1 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes de Computadores - Guia Completo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de progresso de leitura -->
+    <div class="progress-bar" id="progressBar"></div>
 
+    <!-- Botão de alternar tema -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container">
+            <h1 class="site-title">🌐 Redes de Computadores</h1>
+            <p class="site-subtitle">Guia completo de topologias, protocolos e equipamentos</p>
+        </div>
+    </header>
+
+    <!-- Barra de pesquisa -->
+    <div class="search-container">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Pesquisar conteúdo...">
+                <button id="clearSearch" aria-label="Limpar pesquisa"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="#" class="breadcrumb-link">Início</a>
+            <span> / </span>
+            <span id="currentPage">Redes de Computadores</span>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-tabs" id="navTabs">
+                <li class="nav-item active" data-tab="topologies">
+                    <i class="fas fa-sitemap"></i> Topologias
+                </li>
+                <li class="nav-item" data-tab="protocols">
+                    <i class="fas fa-network-wired"></i> Protocolos
+                </li>
+                <li class="nav-item" data-tab="equipments">
+                    <i class="fas fa-server"></i> Equipamentos
+                </li>
+                <li class="nav-item" data-tab="comparison">
+                    <i class="fas fa-chart-bar"></i> Comparação
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="container">
+        <!-- Topologias -->
+        <div class="tab-content active" id="topologies">
+            <h2 class="section-title">Topologias de Rede</h2>
+            <p class="section-description">Explore as diferentes topologias de rede e suas características</p>
+
+            <div class="topology-buttons">
+                <button class="topology-btn active" data-topology="bus">
+                    <i class="fas fa-grip-lines"></i> Barramento
+                </button>
+                <button class="topology-btn" data-topology="star">
+                    <i class="fas fa-star"></i> Estrela
+                </button>
+                <button class="topology-btn" data-topology="ring">
+                    <i class="fas fa-circle"></i> Anel
+                </button>
+                <button class="topology-btn" data-topology="mesh">
+                    <i class="fas fa-th"></i> Malha
+                </button>
+                <button class="topology-btn" data-topology="tree">
+                    <i class="fas fa-tree"></i> Árvore
+                </button>
+            </div>
+
+            <div id="topologyContent">
+                <!-- Barramento -->
+                <div class="topology-details active" data-topology="bus">
+                    <h3>Topologia em Barramento</h3>
+                    <div class="topology-illustration bus">
+                        <div class="bus-line"></div>
+                        <div class="node">Nó 1</div>
+                        <div class="node">Nó 2</div>
+                        <div class="node-switch">Terminador</div>
+                        <div class="node">Nó 3</div>
+                        <div class="node">Nó 4</div>
+                    </div>
+                    <div class="info-columns">
+                        <div class="info-col">
+                            <h4>Vantagens</h4>
+                            <ul>
+                                <li>Simples e fácil de implementar</li>
+                                <li>Menor custo de instalação</li>
+                                <li>Fácil de expandir</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Desvantagens</h4>
+                            <ul>
+                                <li>Ponto único de falha</li>
+                                <li>Desempenho degrada com mais nós</li>
+                                <li>Dificuldade em identificar problemas</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Aplicações</h4>
+                            <ul>
+                                <li>Redes pequenas e simples</li>
+                                <li>Ambientes de teste</li>
+                                <li>Sistemas legados</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estrela -->
+                <div class="topology-details" data-topology="star">
+                    <h3>Topologia em Estrela</h3>
+                    <div class="topology-illustration">
+                        <div class="node-switch">Switch/Hub</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; width: 100%;">
+                            <div class="node">Nó 1</div>
+                            <div class="node">Nó 2</div>
+                            <div class="node">Nó 3</div>
+                            <div class="node">Nó 4</div>
+                            <div class="node">Nó 5</div>
+                        </div>
+                    </div>
+                    <div class="info-columns">
+                        <div class="info-col">
+                            <h4>Vantagens</h4>
+                            <ul>
+                                <li>Fácil de gerenciar</li>
+                                <li>Falha em um nó não afeta os demais</li>
+                                <li>Alta escalabilidade</li>
+                                <li>Melhor desempenho</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Desvantagens</h4>
+                            <ul>
+                                <li>Dependência do equipamento central</li>
+                                <li>Maior custo de cabos</li>
+                                <li>Ponto central pode ser gargalo</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Aplicações</h4>
+                            <ul>
+                                <li>Redes empresariais</li>
+                                <li>Redes domésticas</li>
+                                <li>Data centers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anel -->
+                <div class="topology-details" data-topology="ring">
+                    <h3>Topologia em Anel</h3>
+                    <div class="topology-illustration">
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; width: 100%;">
+                            <div class="node">Nó 1</div>
+                            <div class="node">Nó 2</div>
+                            <div class="node">Nó 3</div>
+                            <div class="node">Nó 4</div>
+                        </div>
+                    </div>
+                    <div class="info-columns">
+                        <div class="info-col">
+                            <h4>Vantagens</h4>
+                            <ul>
+                                <li>Desempenho previsível</li>
+                                <li>Baixa latência</li>
+                                <li>Fácil de implementar</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Desvantagens</h4>
+                            <ul>
+                                <li>Falha interrompe toda a rede</li>
+                                <li>Difícil de diagnosticar</li>
+                                <li>Manutenção complexa</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Aplicações</h4>
+                            <ul>
+                                <li>Redes com alta confiabilidade</li>
+                                <li>Sistemas de telecomunicações</li>
+                                <li>Redes FDDI</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Malha -->
+                <div class="topology-details" data-topology="mesh">
+                    <h3>Topologia em Malha</h3>
+                    <div class="topology-illustration" style="height: auto;">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; max-width: 400px;">
+                            <div class="node">Nó 1</div>
+                            <div class="node">Nó 2</div>
+                            <div class="node">Nó 3</div>
+                            <div class="node">Nó 4</div>
+                            <div class="node">Nó 5</div>
+                            <div class="node">Nó 6</div>
+                        </div>
+                    </div>
+                    <div class="info-columns">
+                        <div class="info-col">
+                            <h4>Vantagens</h4>
+                            <ul>
+                                <li>Alta redundância</li>
+                                <li>Excelente confiabilidade</li>
+                                <li>Balanceamento de carga</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Desvantagens</h4>
+                            <ul>
+                                <li>Alto custo de cabos</li>
+                                <li>Complexidade de configuração</li>
+                                <li>Difícil de gerenciar</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Aplicações</h4>
+                            <ul>
+                                <li>Redes de missão crítica</li>
+                                <li>Backbones de internet</li>
+                                <li>Redes militares</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Árvore -->
+                <div class="topology-details" data-topology="tree">
+                    <h3>Topologia em Árvore</h3>
+                    <div class="topology-illustration" style="height: auto;">
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                            <div class="node-switch">Raiz</div>
+                            <div style="display: flex; gap: 2rem;">
+                                <div>
+                                    <div class="node">Nó 1</div>
+                                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                        <div class="node" style="font-size: 0.8rem;">1.1</div>
+                                        <div class="node" style="font-size: 0.8rem;">1.2</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="node">Nó 2</div>
+                                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                                        <div class="node" style="font-size: 0.8rem;">2.1</div>
+                                        <div class="node" style="font-size: 0.8rem;">2.2</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-columns">
+                        <div class="info-col">
+                            <h4>Vantagens</h4>
+                            <ul>
+                                <li>Estrutura hierárquica</li>
+                                <li>Fácil de gerenciar</li>
+                                <li>Boa escalabilidade</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Desvantagens</h4>
+                            <ul>
+                                <li>Dependência do nó raiz</li>
+                                <li>Complexidade de configuração</li>
+                                <li>Custo mais alto que estrela</li>
+                            </ul>
+                        </div>
+                        <div class="info-col">
+                            <h4>Aplicações</h4>
+                            <ul>
+                                <li>Redes corporativas</li>
+                                <li>Universidades e campi</li>
+                                <li>Provedores de internet</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Protocolos -->
+        <div class="tab-content" id="protocols">
+            <h2 class="section-title">Protocolos de Rede</h2>
+            <p class="section-description">Conheça os principais protocolos utilizados em redes de computadores</p>
+
+            <div class="cards-container" id="protocolsContainer">
+                <!-- Protocolos serão inseridos via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Equipamentos -->
+        <div class="tab-content" id="equipments">
+            <h2 class="section-title">Equipamentos de Rede</h2>
+            <p class="section-description">Descubra os equipamentos essenciais para uma rede de computadores</p>
+
+            <div class="cards-container" id="equipmentsContainer">
+                <!-- Equipamentos serão inseridos via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Comparação -->
+        <div class="tab-content" id="comparison">
+            <h2 class="section-title">Comparação de Protocolos</h2>
+            <p class="section-description">Compare diferentes protocolos e suas características</p>
+
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 10px; box-shadow: var(--shadow);">
+                    <thead>
+                        <tr style="background: var(--secondary-color); color: white;">
+                            <th style="padding: 1rem; text-align: left;">Protocolo</th>
+                            <th style="padding: 1rem; text-align: left;">Camada OSI</th>
+                            <th style="padding: 1rem; text-align: left;">Tipo</th>
+                            <th style="padding: 1rem; text-align: left;">Velocidade</th>
+                            <th style="padding: 1rem; text-align: left;">Confiabilidade</th>
+                            <th style="padding: 1rem; text-align: left;">Uso Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTable">
+                        <!-- Dados serão inseridos via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 - Guia de Redes de Computadores</p>
+            <p>Desenvolvido para estudo e consulta</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
