@@ -951,3 +951,117 @@ body {
         padding: 0.5rem 0.8rem;
     }
 }
+// Dados dos protocolos
+const protocolsData = [
+    {
+        name: "TCP",
+        fullName: "Transmission Control Protocol",
+        icon: "fa-exchange-alt",
+        type: "Transporte",
+        description: "Protocolo orientado a conexão que garante entrega confiável de dados.",
+        features: ["Orientado a conexão", "Controle de fluxo", "Correção de erros", "Segmentação"],
+        advantages: ["Confiável", "Ordenação de pacotes", "Controle de congestionamento"],
+        disadvantages: ["Mais lento", "Maior overhead"],
+        layer: "Transporte"
+    },
+    {
+        name: "UDP",
+        fullName: "User Datagram Protocol",
+        icon: "fa-bolt",
+        type: "Transporte",
+        description: "Protocolo não orientado a conexão, mais rápido e com menor overhead.",
+        features: ["Não orientado a conexão", "Baixa latência", "Sem garantia de entrega"],
+        advantages: ["Mais rápido", "Menor overhead", "Ideal para streaming"],
+        disadvantages: ["Não confiável", "Sem ordenação"],
+        layer: "Transporte"
+    },
+    {
+        name: "HTTP",
+        fullName: "Hypertext Transfer Protocol",
+        icon: "fa-globe",
+        type: "Aplicação",
+        description: "Protocolo para transferência de hipertexto, base da World Wide Web.",
+        features: ["Requisição/resposta", "Stateless", "Métodos (GET, POST, etc)"],
+        advantages: ["Simples", "Amplamente suportado", "Flexível"],
+        disadvantages: ["Inseguro (sem HTTPS)", "Stateless"],
+        layer: "Aplicação"
+    },
+    {
+        name: "FTP",
+        fullName: "File Transfer Protocol",
+        icon: "fa-file-transfer",
+        type: "Aplicação",
+        description: "Protocolo para transferência de arquivos entre sistemas.",
+        features: ["Transferência de arquivos", "Autenticação", "Modos ativo/passivo"],
+        advantages: ["Eficiente para arquivos grandes", "Retomada de transferência"],
+        disadvantages: ["Inseguro", "Complexo para firewalls"],
+        layer: "Aplicação"
+    },
+    {
+        name: "SMTP",
+        fullName: "Simple Mail Transfer Protocol",
+        icon: "fa-envelope",
+        type: "Aplicação",
+        description: "Protocolo para envio de mensagens de e-mail.",
+        features: ["Envio de e-mail", "Autenticação", "Criptografia"],
+        advantages: ["Padrão para e-mail", "Simples de implementar"],
+        disadvantages: ["Inseguro sem TLS", "Limitações de tamanho"],
+        layer: "Aplicação"
+    },
+    {
+        name: "IP",
+        fullName: "Internet Protocol",
+        icon: "fa-network-wired",
+        type: "Rede",
+        description: "Protocolo de internet que roteia pacotes entre redes.",
+        features: ["Endereçamento", "Roteamento", "Fragmentação"],
+        advantages: ["Escalável", "Universal", "Suporte a diferentes redes"],
+        disadvantages: ["Não confiável", "Sem garantia de entrega"],
+        layer: "Rede"
+    }
+];
+
+// Dados dos equipamentos
+const equipmentsData = [
+    {
+        name: "Switch",
+        icon: "fa-server",
+        description: "Dispositivo de rede que conecta dispositivos em uma rede local.",
+        specs: ["Funciona na camada 2", "Encaminhamento baseado em MAC", "VLANs", "Suporte a QoS"],
+        use: "Conectar dispositivos em rede"
+    },
+    {
+        name: "Roteador",
+        icon: "fa-route",
+        description: "Dispositivo que interconecta diferentes redes e roteia pacotes.",
+        specs: ["Funciona na camada 3", "Roteamento de pacotes", "Firewall", "NAT"],
+        use: "Conectar redes diferentes"
+    },
+    {
+        name: "Hub",
+        icon: "fa-vector-square",
+        description: "Dispositivo simples que repete sinais para todas as portas.",
+        specs: ["Funciona na camada 1", "Broadcast de dados", "Compartilhamento de banda"],
+        use: "Redes pequenas e simples"
+    },
+    {
+        name: "Bridge",
+        icon: "fa-bridge",
+        description: "Dispositivo que conecta segmentos de rede e filtra tráfego.",
+        specs: ["Funciona na camada 2", "Filtragem de MAC", "Segmentação de rede"],
+        use: "Conectar e filtrar tráfego"
+    },
+    {
+        name: "Repetidor",
+        icon: "fa-signal",
+        description: "Dispositivo que regenera e amplifica sinais de rede.",
+        specs: ["Funciona na camada 1", "Extensão de distância", "Regeneração de sinal"],
+        use: "Amplificar sinal da rede"
+    },
+    {
+        name: "Access Point",
+        icon: "fa-wifi",
+        description: "Dispositivo que cria uma rede sem fio para dispositivos.",
+        specs: ["Funciona na camada 2", "Padrões 802.11", "SSID", "Segurança WPA"],
+        use: "Prover conexão wireless"
+    }
